@@ -1,0 +1,117 @@
+import discord
+from discord.ext import commands
+import random
+
+permisos = discord.Intents.default()
+permisos.message_content = True
+
+bot = commands.Bot(command_prefix="?", intents=permisos)
+
+@bot.event
+async def on_ready():
+    print("El bot está en línea.")
+
+@bot.command()
+async def hola(ctx):
+    await ctx.send(f"Hola, soy {bot.user.name}. Te informaré acerca de prácticas ecológicas y formas de reducir los residuos. Usa el comando ?ayuda para obtener más información de mí. 🌼")
+
+datos_ambiente = [
+    "Sabías que… América Latina genera unos 541,000 toneladas de residuos diarios, ¡y recicla solo el 4.5 %!",
+    "Sabías que… entre 500,000 y 3,8 millones de personas viven del reciclaje en Latinoamérica.",
+    "Sabías que… en Santiago (Chile), se retiraron 3,800 toneladas de basura de las alcantarillas en 2024.",
+    "Sabías que… solo el 5 % de los residuos en Latinoamérica se reciclan cada año.",
+    "Sabías que… México genera ~5,7 millones de toneladas de desechos plásticos al año, y se espera que esta cifra se triplique para 2040.",
+    "Sabías que… cada mexicana o mexicano emite en promedio 6 toneladas de CO₂ al año, lo que requeriría plantar 5 árboles por persona que vivan 50 años para compensar.",
+    "Sabías que… la Amazonía perdió 17 % de su selva en 50 años.",
+    "Sabías que… Centroamérica aporta el 59 % del plástico hallado en playas del Pacífico.",
+    "Sabías que… el Caribe recibe 80 % de aguas residuales sin tratar.",
+    "Sabías que… en Santiago (Chile), se retiraron 3,800 toneladas de basura de las alcantarillas en 2024.",
+]
+
+@bot.command()
+async def dato(ctx):
+    await ctx.send(random.choice(datos_ambiente))
+
+@bot.command()
+async def recicla(ctx):
+    materiales = {
+        "plástico": [
+            "Lava tus envases y llévalos al centro de acopio.",
+            "Usa botellas como macetas o guarda tornillos pequeños.",
+            "Rechaza popotes y bolsas; mejor usa reutilizables."
+        ],
+        "vidrio": [
+            "Reutiliza frascos como vasos o porta-lápices.",
+            "No mezcles vidrio roto con basura común, llévalo al reciclaje.",
+            "Compra retornables; reduces residuos y ahorras dinero."
+        ],
+        "papel": [
+            "Usa hojas por ambos lados antes de desecharlas.",
+            "Separa revistas y cartón para reciclar limpio y seco.",
+            "Haz blocs de notas con hojas usadas por un lado."
+        ],
+        "orgánicos": [
+            "Separa restos de frutas y verduras para composta.",
+            "Usa cáscaras de huevo molidas como fertilizante.",
+            "Haz té de cáscaras de plátano para tus plantas."
+        ],
+        "electrónicos": [
+            "Si tienes electrónicos que ya no uses, llévalos a puntos verdes.",
+            "Dona celulares viejos a centros de reciclaje autorizado.",
+            "Nunca tires pilas a la basura; guárdalas y entrégalas en farmacias."
+        ]
+    }
+
+    material = random.choice(list(materiales.keys()))
+    consejo = random.choice(materiales[material])
+    await ctx.send(f"♻️ {material.upper()} → {consejo}")
+
+@bot.command()
+async def compost(ctx):
+    consejos = [
+        "Empieza con restos de frutas y verduras, nada de carnes ni lácteos.",
+        "Alterna capas: secos (hojas) y húmedos (cáscaras).",
+        "Voltea la mezcla cada semana para oxigenar.",
+        "Mantén la composta húmeda, pero no encharcada.",
+        "Trocea restos grandes para que se descompongan más rápido.",
+        "Si huele mal, agrega más material seco como hojas.",
+        "Puedes usar una cubeta con tapa si tienes poco espacio.",
+        "En la azotea o patio pequeño, haz composta en una maceta.",
+        "Usa la composta lista para nutrir tus plantas.",
+        "Recuerda: lo orgánico no es basura, es alimento para la tierra."
+    ]
+    consejo = random.choice(consejos)
+    await ctx.send(f"🌱 {consejo}")
+
+@bot.command()
+async def agua(ctx):
+    tips = [
+        "Cierra la regadera mientras te enjabonas.",
+        "Reutiliza el agua de lavar verduras para regar plantas.",
+        "Riega por la noche, así el agua no se evapora rápido.",
+        "Junta agua de lluvia y úsala en casa.",
+        "Pon una cubeta bajo la regadera y usa esa agua para el WC.",
+        "Arregla fugas pequeñas, ahorran cientos de litros al mes.",
+        "Usa una escoba en vez de manguera para limpiar patios.",
+        "Instala aireadores en llaves; reducen consumo sin notar.",
+        "Carga el lavavajillas o lavadora solo cuando estén llenos.",
+        "Usa un vaso para enjuagarte los dientes en vez de dejar la llave abierta."
+    ]
+    consejo = random.choice(tips)
+    await ctx.send(f"💧 {consejo}")
+
+@bot.command()
+async def ayuda(ctx):
+    ayuda_texto = """
+🌍 **Comandos del Bot Ambientalista** 🌱
+
+?hola → El bot te saluda.
+?dato → Muestra un dato ambiental aleatorio.
+?recicla → Consejos para reciclar plástico, vidrio, papel, orgánicos o electrónicos.
+?compost → Instrucciones básicas para iniciar una composta casera.
+?agua → Tips para ahorrar agua en la vida cotidiana.
+?ayuda → Muestra esta lista de comandos.
+"""
+    await ctx.send(ayuda_texto)
+
+bot.run("TOKEN")
